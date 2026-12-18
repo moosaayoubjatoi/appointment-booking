@@ -18,7 +18,7 @@ import com.moosajatoi.booking.TestData;
 import com.moosajatoi.booking.schedule.ScheduleDtos.ClosedDayRequest;
 import com.moosajatoi.booking.schedule.ScheduleService;
 
-/** Demo opening hours (from the migration): Mon-Fri 09:00-18:00, Sat 10:00-14:00, Sunday closed. */
+/** Starting opening hours (from the migration): Mon-Fri 09:00-18:00, Sat 10:00-14:00, Sunday closed. */
 @SpringBootTest
 @Import(TestClockConfig.class)
 class SlotServiceTest {

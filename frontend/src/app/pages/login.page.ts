@@ -18,10 +18,10 @@ import { errorMessage } from '../core/errors';
         <button class="btn" [disabled]="busy()">{{ busy() ? 'Logging in…' : 'Log in' }}</button>
       </form>
       <p class="muted">No account yet? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }">Create one</a></p>
-      <div class="demo">
-        <strong>Trying the demo? Use one of these accounts:</strong>
-        <button class="link" (click)="fill('demo@demo.local', 'demo12345')">Customer: demo&#64;demo.local, password demo12345</button>
-        <button class="link" (click)="fill('admin@demo.local', 'admin12345')">Shop owner: admin&#64;demo.local, password admin12345</button>
+      <div class="samples">
+        <strong>Just looking around? Log in with a sample account:</strong>
+        <button class="link" type="button" (click)="fill('anna@quickcut.test', 'anna12345')">Customer Anna: anna&#64;quickcut.test, password anna12345</button>
+        <button class="link" type="button" (click)="fill('owner@quickcut.test', 'owner12345')">Shop owner: owner&#64;quickcut.test, password owner12345</button>
       </div>
     </section>
   `,

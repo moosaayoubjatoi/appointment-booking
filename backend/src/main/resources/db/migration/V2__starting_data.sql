@@ -1,4 +1,4 @@
--- Starting data for the demo business (a barbershop). The admin can change all of it in the app.
+-- Starting data for QuickCut (a barbershop). The admin can change all of it in the app.
 
 INSERT INTO services (name, duration_minutes, price, active) VALUES
     ('Haircut',          30, 25.00, TRUE),

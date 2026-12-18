@@ -3,17 +3,18 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthService } from './core/auth.service';
 import { Logo } from './ui/logo';
+import { ThemeToggle } from './ui/theme-toggle';
 
 /** The page frame: shop sign with the scissors logo, navigation (depends on the role), page below. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo, ThemeToggle],
   template: `
     <header class="sign">
       <div class="wrap sign-row">
-        <a [routerLink]="auth.isAdmin() ? '/admin/bookings' : '/book'" class="brand" aria-label="Demo Barbershop, home">
+        <a [routerLink]="auth.isAdmin() ? '/admin/bookings' : '/book'" class="brand" aria-label="QuickCut, home">
           <app-logo [size]="46" />
-          <span class="brand-name">Demo Barbershop</span>
+          <span class="brand-name">QuickCut</span>
         </a>
         <nav aria-label="Main">
           @if (!auth.isAdmin()) {
@@ -29,6 +30,7 @@ import { Logo } from './ui/logo';
           }
         </nav>
         <div class="who">
+          <app-theme-toggle />
           @if (auth.user(); as u) {
             <span>{{ u.fullName }}</span>
             <button class="link" type="button" (click)="auth.logout()">Log out</button>

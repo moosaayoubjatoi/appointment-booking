@@ -60,13 +60,13 @@
   font-size: .8rem;
   line-height: 1.2;
 }
-.block span { background: var(--white); padding: 1px 6px; border-radius: 2px; white-space: nowrap; font-weight: 700; }
+.block span { background: var(--surface); padding: 1px 6px; border-radius: 2px; white-space: nowrap; font-weight: 700; }
 .mine span { font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: .01em; }
 
 /* Taken: the barber-pole stripe. */
 .busy {
   background: repeating-linear-gradient(135deg,
-    var(--red) 0 3px, var(--white) 3px 9px, var(--blue) 9px 12px, var(--white) 12px 18px);
+    var(--red) 0 3px, var(--surface) 3px 9px, var(--blue) 9px 12px, var(--surface) 12px 18px);
   border: 1px solid var(--line);
   border-left: 3px solid var(--ink);
   border-radius: 3px;
@@ -81,7 +81,7 @@
   transform-origin: top;
   animation: grow .28s cubic-bezier(.2, .7, .3, 1);
 }
-.mine span { background: transparent; color: #fff; padding: 0; }
+.mine span { background: transparent; color: var(--on-blue); padding: 0; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .mine { animation: none; } }
 

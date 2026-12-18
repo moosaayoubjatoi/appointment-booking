@@ -1,18 +1,24 @@
 /*
-  Demo Barbershop: colours of the barber pole on porcelain.
+  QuickCut: colours of the barber pole.
   Blue = your actions and your choice. Red = taken, cancel, errors. The stripe = taken time.
+  Light theme = porcelain shop by day; dark theme = the same shop in the evening.
 */
 :root {
-  --paper: #F3F5F6;      /* porcelain page */
-  --white: #FFFFFF;      /* surfaces */
-  --ink: #16202A;        /* navy ink: text, rules */
+  color-scheme: light;
+  --paper: #F3F5F6;        /* page */
+  --surface: #FFFFFF;      /* panels, rows, inputs */
+  --ink: #16202A;          /* text, rules */
   --muted: #586572;
-  --line: #C3CCD3;       /* chrome */
+  --line: #C3CCD3;
   --line-soft: #E1E6EA;
   --blue: #1F4E8C;
+  --blue-strong: #193F72;  /* hover */
   --blue-tint: #E4ECF6;
+  --on-blue: #FFFFFF;      /* text on blue */
   --red: #C62D2D;
+  --red-strong: #A42424;
   --red-tint: #FBE9E9;
+  --red-text: #8F1F1F;
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --text: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
@@ -21,6 +27,24 @@
   line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0F1720;
+  --surface: #17222D;
+  --ink: #E6ECF1;
+  --muted: #9AA9B6;
+  --line: #3A4956;
+  --line-soft: #24313D;
+  --blue: #7FAEEB;
+  --blue-strong: #A3C5F2;
+  --blue-tint: #1B2D44;
+  --on-blue: #0F1720;
+  --red: #EB6A6A;
+  --red-strong: #F28B8B;
+  --red-tint: #3B1E22;
+  --red-text: #F4B0B0;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -42,7 +66,7 @@ p { margin: 0 0 12px; }
 .page { padding-top: 40px; min-height: 60vh; }
 
 /* The shop sign */
-.sign { background: var(--white); }
+.sign { background: var(--surface); }
 .sign-row { display: flex; align-items: center; gap: 32px; min-height: 76px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
 .brand-name { font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; }
@@ -54,7 +78,7 @@ nav a.on { color: var(--blue); border-bottom-color: var(--blue); }
 .pole {
   height: 7px;
   background: repeating-linear-gradient(135deg,
-    var(--red) 0 10px, var(--white) 10px 20px, var(--blue) 20px 30px, var(--white) 30px 40px);
+    var(--red) 0 10px, var(--surface) 10px 20px, var(--blue) 20px 30px, var(--surface) 30px 40px);
   border-bottom: 1px solid var(--ink);
 }
 .foot { padding: 56px 24px 40px; color: var(--muted); font-size: .88rem; }
@@ -66,24 +90,24 @@ nav a.on { color: var(--blue); border-bottom-color: var(--blue); }
   border: 2px solid var(--blue);
   border-radius: 4px;
   background: var(--blue);
-  color: var(--white);
+  color: var(--on-blue);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
-.btn:hover { background: #193f72; border-color: #193f72; }
+.btn:hover { background: var(--blue-strong); border-color: var(--blue-strong); }
 .btn:disabled { opacity: .55; cursor: default; }
 .btn.small { padding: 6px 14px; font-size: .92rem; }
 .btn.ghost { background: transparent; color: var(--blue); }
 .btn.ghost:hover { background: var(--blue-tint); }
 .btn.danger { background: var(--red); border-color: var(--red); }
-.btn.danger:hover { background: #a42424; }
+.btn.danger:hover { background: var(--red-strong); border-color: var(--red-strong); }
 .link { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .link.danger { color: var(--red); }
 
 /* Messages */
-.alert { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--red); background: var(--red-tint); color: #8f1f1f; }
+.alert { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--red); background: var(--red-tint); color: var(--red-text); }
 .ok { margin: 8px 0; padding: 10px 14px; border-left: 4px solid var(--blue); background: var(--blue-tint); color: var(--blue); }
 
 /* Forms */
@@ -96,7 +120,7 @@ input, select {
   border: 1px solid var(--line);
   border-bottom: 2px solid var(--ink);
   border-radius: 3px;
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
 }
 input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-tint); }
@@ -108,7 +132,7 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
 /* Narrow single-column pages (login, register) */
 .narrow { max-width: 440px; }
 .narrow h1 { margin-bottom: 24px; }
-.demo { margin-top: 28px; padding: 16px; background: var(--white); border-left: 4px solid var(--ink); display: grid; gap: 8px; justify-items: start; font-size: .95rem; }
+.samples { margin-top: 28px; padding: 16px; background: var(--surface); border-left: 4px solid var(--ink); display: grid; gap: 8px; justify-items: start; font-size: .95rem; }
 
 /* Appointment cards (my bookings) */
 .appts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 720px; }
@@ -118,7 +142,7 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
   gap: 18px;
   align-items: center;
   padding: 14px 18px 14px 0;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
@@ -132,11 +156,11 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
 .tag.red { color: var(--red); }
 
 /* Admin tables */
-.table { width: 100%; border-collapse: collapse; margin: 0 0 24px; background: var(--white); }
+.table { width: 100%; border-collapse: collapse; margin: 0 0 24px; background: var(--surface); }
 .table th, .table td { font-variant-numeric: tabular-nums; text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .table th { font-weight: 700; font-size: .88rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
 .table tr.faded td { color: var(--muted); }
-.panel { background: var(--white); border-top: 2px solid var(--ink); padding: 20px 22px 24px; margin: 0 0 28px; }
+.panel { background: var(--surface); border-top: 2px solid var(--ink); padding: 20px 22px 24px; margin: 0 0 28px; }
 .panel h2 { margin-top: 0; }
 
 @media (max-width: 640px) {
@@ -153,3 +177,19 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
 .closed-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
 .closed-row:first-of-type { margin-top: 16px; }
 .table td:first-child { font-family: var(--display); font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
+
+/* Theme switch in the header */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--blue); border-color: var(--blue); }
+body { transition: background-color .2s; }
+.samples .link { text-align: left; }

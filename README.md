@@ -1,17 +1,21 @@
-# Appointment Booking System
+# QuickCut: appointment booking for a barbershop
 
-A full-stack booking app for a small service business (the demo is a barbershop). Customers book free time slots online; the owner manages services, opening hours, closed days and the day's appointments. The backend never lets two customers book the same time, even when they click at the same second.
+A full-stack booking app for a small service business, here a barbershop called QuickCut. Customers book free time slots online; the owner manages services, opening hours, closed days and the day's appointments. The backend never lets two customers book the same time, even when they click at the same second.
 
 **Stack:** Java 21 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · Flyway · PostgreSQL (H2 locally) · Angular 22 · JUnit 5 · GitHub Actions
 
 ## Features
 
 - **Customers:** register and log in, pick a service → day → free time, confirm, see their bookings, cancel until 2 hours before.
-- **Admin:** day schedule with expected revenue, add and edit services, weekly opening hours, closed days (holidays), cancel any booking.
+- **Shop owner (admin):** day schedule drawn as a day strip with expected revenue, add and edit services, weekly opening hours, closed days (holidays), cancel any booking.
 - **Free-slot calculation:** 15-minute grid inside the opening hours, no past times, up to 60 days ahead, no overlap with existing bookings.
 - **No double booking:** each booking runs in one transaction that first locks a row (`SELECT … FOR UPDATE`), checks the slot again and then saves. A test fires 8 parallel requests at the same slot: exactly 1 wins, 7 get `409 Conflict`.
 - **Security:** BCrypt password hashes, stateless JWT login (8 h), roles CUSTOMER / ADMIN, customers can only see and cancel their own bookings.
 - **Clean errors:** every error is JSON in the same shape (`status`, `title`, `detail`; RFC 9457 problem details).
+
+## Design
+
+The look comes from the barbershop itself: barber-pole colours (blue = your action, red = taken), a wall price list, a scissors logo that is also the favicon, and a **day strip** time picker that shows the whole day with taken times striped and your chosen time as a block of the service length. Light and dark theme (follows the system setting, toggle in the header). Fonts are bundled with the app, not loaded from Google (GDPR).
 
 ## How it fits together
 
@@ -49,7 +53,7 @@ frontend/src/app/
 Needs Java 21 and Node.js 22+.
 
 ```bash
-# backend: http://localhost:8081 (in-memory H2 database with demo data)
+# backend: http://localhost:8081 (in-memory H2 database with starting data)
 cd backend
 ./mvnw spring-boot:run
 
@@ -59,7 +63,7 @@ npm install
 npx ng serve
 ```
 
-Demo accounts (created on first start): customer `demo@demo.local` / `demo12345`, admin `admin@demo.local` / `admin12345`.
+Sample accounts (created on first start): customer `anna@quickcut.test` / `anna12345`, shop owner `owner@quickcut.test` / `owner12345`.
 
 ## Tests
 

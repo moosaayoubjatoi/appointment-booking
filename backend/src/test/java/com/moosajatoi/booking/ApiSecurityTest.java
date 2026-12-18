@@ -60,17 +60,17 @@ class ApiSecurityTest {
     @Test
     void wrongPasswordGives401() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\":\"demo@demo.local\",\"password\":\"wrong-password\"}"))
+                        .content("{\"email\":\"anna@quickcut.test\",\"password\":\"wrong-password\"}"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
     void customersCannotOpenAdminPagesButTheAdminCan() throws Exception {
         mvc.perform(get("/api/admin/bookings").param("date", "2026-12-21")
-                        .header("Authorization", token("demo@demo.local", "demo12345")))
+                        .header("Authorization", token("anna@quickcut.test", "anna12345")))
                 .andExpect(status().isForbidden());
         mvc.perform(get("/api/admin/bookings").param("date", "2026-12-21")
-                        .header("Authorization", token("admin@demo.local", "admin12345")))
+                        .header("Authorization", token("owner@quickcut.test", "owner12345")))
                 .andExpect(status().isOk());
     }
 

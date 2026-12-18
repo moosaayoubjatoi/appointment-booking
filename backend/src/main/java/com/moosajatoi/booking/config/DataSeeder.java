@@ -14,7 +14,7 @@ import com.moosajatoi.booking.auth.User;
 import com.moosajatoi.booking.auth.UserRepository;
 
 /**
- * Runs once at start-up. Creates the admin account (and a demo customer for the live demo)
+ * Runs once at start-up. Creates the shop owner account (and a sample customer to try the app with)
  * when no users exist yet. Passwords are hashed here, which plain SQL migrations cannot do.
  */
 @Component
@@ -25,18 +25,18 @@ public class DataSeeder implements ApplicationRunner {
     private final Clock clock;
     private final String adminEmail;
     private final String adminPassword;
-    private final boolean demoCustomer;
+    private final boolean sampleCustomer;
 
     public DataSeeder(UserRepository users, PasswordEncoder passwordEncoder, Clock clock,
                       @Value("${app.seed.admin-email}") String adminEmail,
                       @Value("${app.seed.admin-password}") String adminPassword,
-                      @Value("${app.seed.demo-customer}") boolean demoCustomer) {
+                      @Value("${app.seed.sample-customer}") boolean sampleCustomer) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.clock = clock;
         this.adminEmail = adminEmail;
         this.adminPassword = adminPassword;
-        this.demoCustomer = demoCustomer;
+        this.sampleCustomer = sampleCustomer;
     }
 
     @Override
@@ -45,9 +45,9 @@ public class DataSeeder implements ApplicationRunner {
             return;
         }
         LocalDateTime now = LocalDateTime.now(clock);
-        users.save(new User(adminEmail, passwordEncoder.encode(adminPassword), "Shop Admin", Role.ADMIN, now));
-        if (demoCustomer) {
-            users.save(new User("demo@demo.local", passwordEncoder.encode("demo12345"), "Demo Customer",
+        users.save(new User(adminEmail, passwordEncoder.encode(adminPassword), "QuickCut owner", Role.ADMIN, now));
+        if (sampleCustomer) {
+            users.save(new User("anna@quickcut.test", passwordEncoder.encode("anna12345"), "Anna Becker",
                     Role.CUSTOMER, now));
         }
     }

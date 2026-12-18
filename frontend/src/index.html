@@ -2,14 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Demo Barbershop: book a chair</title>
+  <title>QuickCut: book a chair</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Appointment booking system: a portfolio project with Spring Boot, Angular and PostgreSQL.">
+  <meta name="description" content="QuickCut: book a barber online. A portfolio project with Spring Boot, Angular and PostgreSQL.">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#16202A">
+  <script>
+    // Set the theme before the page draws: the saved choice, else the system setting.
+    (function () {
+      var saved = localStorage.getItem('quickcut.theme');
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>
