@@ -2,42 +2,49 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthService } from './core/auth.service';
+import { Logo } from './ui/logo';
 
-/** The page frame: top bar with navigation (depends on the role) and the current page below. */
+/** The page frame: shop sign with the scissors logo, navigation (depends on the role), page below. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Logo],
   template: `
-    <header class="topbar">
-      <div class="wrap bar">
-        <a routerLink="/book" class="brand"><span class="logo">B</span> Demo Barbershop</a>
-        <nav>
-          @if (!auth.isAdmin()) { <a routerLink="/book" routerLinkActive="on">Book</a> }
+    <header class="sign">
+      <div class="wrap sign-row">
+        <a [routerLink]="auth.isAdmin() ? '/admin/bookings' : '/book'" class="brand" aria-label="Demo Barbershop, home">
+          <app-logo [size]="46" />
+          <span class="brand-name">Demo Barbershop</span>
+        </a>
+        <nav aria-label="Main">
+          @if (!auth.isAdmin()) {
+            <a routerLink="/book" routerLinkActive="on">Book</a>
+          }
           @if (auth.isLoggedIn() && !auth.isAdmin()) {
             <a routerLink="/my-bookings" routerLinkActive="on">My bookings</a>
           }
           @if (auth.isAdmin()) {
             <a routerLink="/admin/bookings" routerLinkActive="on">Day schedule</a>
-            <a routerLink="/admin/services" routerLinkActive="on">Services</a>
+            <a routerLink="/admin/services" routerLinkActive="on">Price list</a>
             <a routerLink="/admin/hours" routerLinkActive="on">Opening hours</a>
           }
         </nav>
         <div class="who">
           @if (auth.user(); as u) {
-            <span class="muted">{{ u.fullName }}</span>
-            <button class="link" (click)="auth.logout()">Log out</button>
+            <span>{{ u.fullName }}</span>
+            <button class="link" type="button" (click)="auth.logout()">Log out</button>
           } @else {
             <a routerLink="/login" class="btn small">Log in</a>
           }
         </div>
       </div>
     </header>
-    <main class="wrap">
+    <div class="pole" aria-hidden="true"></div>
+    <main class="wrap page">
       <router-outlet />
     </main>
-    <footer class="wrap foot muted">
-      Portfolio project by Muhammad Moosa Jatoi · Spring Boot + Angular + PostgreSQL ·
-      <a href="https://github.com/moosaayoubjatoi/appointment-booking" target="_blank" rel="noopener">source code</a>
+    <footer class="wrap foot">
+      A portfolio project by Muhammad Moosa Jatoi, built with Spring Boot, Angular and PostgreSQL.
+      <a href="https://github.com/moosaayoubjatoi/appointment-booking" target="_blank" rel="noopener">Source code on GitHub</a>
     </footer>
   `,
 })

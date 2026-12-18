@@ -13,10 +13,11 @@ type Draft = Omit<ServiceItem, 'id'> & { id?: number };
   selector: 'app-admin-services',
   imports: [CurrencyPipe, FormsModule],
   template: `
-    <h1>Services</h1>
+    <h1>Price list</h1>
+    <p class="muted">What customers can book. Switch a service off instead of deleting it; old bookings keep it.</p>
     @if (error()) { <p class="alert">{{ error() }}</p> }
     <table class="table">
-      <thead><tr><th>Name</th><th>Duration</th><th>Price</th><th>Bookable</th><th></th></tr></thead>
+      <thead><tr><th>Name</th><th>Duration</th><th>Price</th><th>Customers can book</th><th></th></tr></thead>
       <tbody>
         @for (s of services(); track s.id) {
           <tr [class.faded]="!s.active">
@@ -28,8 +29,8 @@ type Draft = Omit<ServiceItem, 'id'> & { id?: number };
       </tbody>
     </table>
 
-    <section class="card">
-      <h2>{{ draft().id ? 'Edit service' : 'New service' }}</h2>
+    <section class="panel">
+      <h2>{{ draft().id ? 'Change ' + draft().name : 'Add a service' }}</h2>
       <form class="inline-form" (ngSubmit)="save()">
         <label>Name <input name="name" [(ngModel)]="draft().name" required maxlength="100"></label>
         <label>Duration
@@ -38,7 +39,7 @@ type Draft = Omit<ServiceItem, 'id'> & { id?: number };
           </select>
         </label>
         <label>Price (EUR) <input name="price" type="number" min="0" step="0.5" [(ngModel)]="draft().price" required></label>
-        <label class="check"><input name="active" type="checkbox" [(ngModel)]="draft().active"> Bookable</label>
+        <label class="check"><input name="active" type="checkbox" [(ngModel)]="draft().active"> Customers can book it</label>
         <div class="actions">
           <button class="btn">{{ draft().id ? 'Save changes' : 'Add service' }}</button>
           @if (draft().id) { <button type="button" class="link" (click)="reset()">Cancel</button> }

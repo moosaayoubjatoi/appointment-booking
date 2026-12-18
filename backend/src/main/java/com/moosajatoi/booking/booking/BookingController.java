@@ -2,6 +2,7 @@ package com.moosajatoi.booking.booking;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -17,10 +18,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.moosajatoi.booking.auth.CurrentUser;
 import com.moosajatoi.booking.booking.BookingDtos.BookingRequest;
+import com.moosajatoi.booking.booking.BookingDtos.Busy;
 import com.moosajatoi.booking.booking.BookingDtos.BookingView;
 import com.moosajatoi.booking.booking.BookingDtos.SlotsView;
 import com.moosajatoi.booking.catalog.CatalogService;
 import com.moosajatoi.booking.catalog.ServiceOffering;
+import com.moosajatoi.booking.schedule.OpeningHours;
 
 import jakarta.validation.Valid;
 
@@ -37,12 +40,16 @@ public class BookingController {
         this.catalog = catalog;
     }
 
-    /** Public: free start times, e.g. GET /api/slots?serviceId=1&date=2026-12-21 */
+    /** Public: the day for the time picker (hours, busy ranges, free starts), e.g. GET /api/slots?serviceId=1&date=2026-12-21 */
     @GetMapping("/api/slots")
     public SlotsView freeSlots(@RequestParam long serviceId,
                                @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         ServiceOffering s = catalog.getActive(serviceId);
-        return new SlotsView(date, serviceId, s.getDurationMinutes(), slots.freeStarts(date, s.getDurationMinutes()));
+        Optional<OpeningHours> hours = slots.hoursOn(date);
+        List<Busy> busy = slots.busyOn(date).stream().map(b -> new Busy(b.getStartTime(), b.getEndTime())).toList();
+        return new SlotsView(date, serviceId, s.getDurationMinutes(),
+                hours.map(OpeningHours::getOpenTime).orElse(null), hours.map(OpeningHours::getCloseTime).orElse(null),
+                busy, slots.freeStarts(date, s.getDurationMinutes()));
     }
 
     @PostMapping("/api/bookings")

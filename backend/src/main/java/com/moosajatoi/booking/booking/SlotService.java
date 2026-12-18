@@ -62,10 +62,22 @@ public class SlotService {
         return starts;
     }
 
+    /** Opening hours that apply on this date (empty = closed). */
+    @Transactional(readOnly = true)
+    public Optional<OpeningHours> hoursOn(LocalDate date) {
+        return schedule.hoursOn(date);
+    }
+
+    /** Time ranges already taken on this date (active bookings only). */
+    @Transactional(readOnly = true)
+    public List<Booking> busyOn(LocalDate date) {
+        return bookings.findActiveBetween(date.atStartOfDay(), date.plusDays(1).atStartOfDay());
+    }
+
     /** Step 4 on top: only the times that no active booking blocks. */
     @Transactional(readOnly = true)
     public List<LocalDateTime> freeStarts(LocalDate date, int durationMinutes) {
-        List<Booking> taken = bookings.findActiveBetween(date.atStartOfDay(), date.plusDays(1).atStartOfDay());
+        List<Booking> taken = busyOn(date);
         return possibleStarts(date, durationMinutes).stream()
                 .filter(start -> taken.stream().noneMatch(b -> b.overlaps(start, start.plusMinutes(durationMinutes))))
                 .toList();

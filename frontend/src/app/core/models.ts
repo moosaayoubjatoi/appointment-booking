@@ -22,11 +22,21 @@ export interface ServiceItem {
   active: boolean;
 }
 
+/** A taken time range. The public slots call sends times only; the admin view adds a label (customer name). */
+export interface Busy {
+  start: string; // 2026-12-21T10:00:00
+  end: string;
+  label?: string;
+}
+
 export interface Slots {
   date: string; // 2026-12-21
   serviceId: number;
   durationMinutes: number;
-  starts: string[]; // 2026-12-21T09:00:00
+  open: string | null; // 09:00:00, null = closed
+  close: string | null;
+  busy: Busy[];
+  starts: string[]; // free start times, 2026-12-21T09:00:00
 }
 
 export interface Booking {

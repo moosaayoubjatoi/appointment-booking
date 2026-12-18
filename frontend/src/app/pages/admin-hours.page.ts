@@ -15,8 +15,9 @@ import { ClosedDay, DayHours } from '../core/models';
     @if (error()) { <p class="alert">{{ error() }}</p> }
     @if (saved()) { <p class="ok">Saved.</p> }
 
-    <section class="card">
+    <section class="panel">
       <h2>Every week</h2>
+      <p class="muted">Changes apply to new bookings. Existing appointments stay where they are.</p>
       @for (d of week(); track d.dayOfWeek) {
         <div class="hours-row">
           <label class="check"><input type="checkbox" [(ngModel)]="d.open" [name]="'open' + d.dayOfWeek"> {{ weekdays[d.dayOfWeek - 1] }}</label>
@@ -32,7 +33,7 @@ import { ClosedDay, DayHours } from '../core/models';
       <button class="btn" (click)="saveWeek()">Save opening hours</button>
     </section>
 
-    <section class="card">
+    <section class="panel">
       <h2>Closed days</h2>
       <form class="inline-form" (ngSubmit)="addClosed()">
         <label>Date <input type="date" name="day" [(ngModel)]="newDay" [min]="today" required></label>
@@ -40,12 +41,12 @@ import { ClosedDay, DayHours } from '../core/models';
         <div class="actions"><button class="btn">Add closed day</button></div>
       </form>
       @for (c of closed(); track c.day) {
-        <div class="row">
+        <div class="closed-row">
           <div><strong>{{ dayLabel(c.day) }}</strong> <span class="muted">{{ c.reason }}</span></div>
           <button class="link danger" (click)="removeClosed(c.day)">Remove</button>
         </div>
       } @empty {
-        <p class="muted">No closed days planned.</p>
+        <p class="muted">No closed days planned. Add holidays here so nobody can book them.</p>
       }
     </section>
   `,

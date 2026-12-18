@@ -5,47 +5,65 @@ import { FormsModule } from '@angular/forms';
 import { ApiService } from '../core/api.service';
 import { dayLabel, isoDate, timeOf } from '../core/dates';
 import { errorMessage } from '../core/errors';
-import { Booking } from '../core/models';
+import { Booking, Busy, ClosedDay, DayHours } from '../core/models';
+import { DayStrip } from '../ui/day-strip';
 
-/** Admin: the appointments of one day, like a paper calendar page. */
+/** Shop owner: one day of appointments, drawn as the same day strip customers see, with names. */
 @Component({
   selector: 'app-admin-bookings',
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, DayStrip],
   template: `
     <h1>Day schedule</h1>
-    <div class="toolbar">
-      <button class="btn ghost small" (click)="shift(-1)">← Previous</button>
-      <input type="date" [ngModel]="date()" (ngModelChange)="setDate($event)">
-      <button class="btn ghost small" (click)="shift(1)">Next →</button>
-      <button class="link" (click)="setDate(today)">Today</button>
+    <div class="actions">
+      <button class="btn small ghost" type="button" (click)="shift(-1)">Previous day</button>
+      <input type="date" aria-label="Day" [ngModel]="date()" (ngModelChange)="setDate($event)">
+      <button class="btn small ghost" type="button" (click)="shift(1)">Next day</button>
+      <button class="link" type="button" (click)="setDate(today)">Today</button>
     </div>
-    <p class="muted">{{ dayLabel(date()) }} · {{ active().length }} appointment(s) · {{ revenue() | currency: 'EUR' }} expected</p>
-    @if (error()) { <p class="alert">{{ error() }}</p> }
+    @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
 
-    <table class="table">
-      <thead><tr><th>Time</th><th>Service</th><th>Customer</th><th>Status</th><th></th></tr></thead>
-      <tbody>
-        @for (b of bookings(); track b.id) {
-          <tr [class.faded]="b.status === 'CANCELLED'">
-            <td>{{ timeOf(b.start) }}–{{ timeOf(b.end) }}</td>
-            <td>{{ b.serviceName }}</td>
-            <td>{{ b.customerName }}<br><span class="muted small">{{ b.customerEmail }}</span></td>
-            <td><span class="badge" [class.cancelled]="b.status === 'CANCELLED'">{{ b.status === 'BOOKED' ? 'Booked' : 'Cancelled' }}</span></td>
-            <td>
-              @if (b.cancellable) {
-                @if (confirming() === b.id) {
-                  <button class="link danger" (click)="cancel(b)">Yes, cancel</button> · <button class="link" (click)="confirming.set(null)">No</button>
-                } @else {
-                  <button class="link danger" (click)="confirming.set(b.id)">Cancel</button>
-                }
-              }
-            </td>
-          </tr>
-        } @empty {
-          <tr><td colspan="5" class="muted">No appointments on this day.</td></tr>
+    <div class="admin-day">
+      <section>
+        <h2>{{ dayLabel(date()) }}</h2>
+        @if (hours(); as h) {
+          <app-day-strip [date]="date()" [open]="h.open" [close]="h.close" [busy]="blocks()" [readonly]="true" />
+        } @else {
+          <p class="muted">Closed on this day.</p>
         }
-      </tbody>
-    </table>
+      </section>
+      <section>
+        <h2>{{ active().length }} {{ active().length === 1 ? 'appointment' : 'appointments' }}, {{ revenue() | currency: 'EUR' }}</h2>
+        <table class="table">
+          <thead><tr><th>Time</th><th>Customer</th><th></th></tr></thead>
+          <tbody>
+            @for (b of bookings(); track b.id) {
+              <tr [class.faded]="b.status === 'CANCELLED'">
+                <td>{{ timeOf(b.start) }}–{{ timeOf(b.end) }}<br><span class="muted">{{ b.serviceName }}</span></td>
+                <td>{{ b.customerName }}<br><span class="muted">{{ b.customerEmail }}</span></td>
+                <td>
+                  @if (b.status === 'CANCELLED') {
+                    <span class="tag red">Cancelled</span>
+                  } @else if (b.cancellable) {
+                    @if (confirming() === b.id) {
+                      <button class="link danger" type="button" (click)="cancel(b)">Cancel booking</button><br>
+                      <button class="link" type="button" (click)="confirming.set(null)">Keep it</button>
+                    } @else {
+                      <button class="link" type="button" (click)="confirming.set(b.id)">Cancel…</button>
+                    }
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="muted">No appointments on this day.</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    </div>
+  `,
+  styles: `
+    .admin-day { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    @media (max-width: 860px) { .admin-day { grid-template-columns: 1fr; } }
   `,
 })
 export class AdminBookingsPage implements OnInit {
@@ -54,15 +72,32 @@ export class AdminBookingsPage implements OnInit {
   protected readonly today = isoDate(new Date());
   protected readonly date = signal(this.today);
   protected readonly bookings = signal<Booking[]>([]);
+  private readonly week = signal<DayHours[]>([]);
+  private readonly closedDays = signal<ClosedDay[]>([]);
   protected readonly error = signal('');
   protected readonly confirming = signal<number | null>(null);
+
   protected readonly active = computed(() => this.bookings().filter(b => b.status === 'BOOKED'));
   protected readonly revenue = computed(() => this.active().reduce((sum, b) => sum + b.price, 0));
+  protected readonly blocks = computed<Busy[]>(() =>
+    this.active().map(b => ({ start: b.start, end: b.end, label: `${b.customerName}, ${b.serviceName}` })));
+
+  /** Opening hours for the chosen date, worked out from the weekly hours and the closed days. */
+  protected readonly hours = computed(() => {
+    const d = this.date();
+    if (this.closedDays().some(c => c.day === d)) return null;
+    const [y, m, day] = d.split('-').map(Number);
+    const weekday = ((new Date(y, m - 1, day).getDay() + 6) % 7) + 1; // 1 = Monday
+    const h = this.week().find(w => w.dayOfWeek === weekday);
+    return h?.open ? { open: h.openTime, close: h.closeTime } : null;
+  });
 
   protected readonly dayLabel = dayLabel;
   protected readonly timeOf = timeOf;
 
   ngOnInit(): void {
+    this.api.openingHours().subscribe({ next: w => this.week.set(w.days), error: e => this.error.set(errorMessage(e)) });
+    this.api.closedDays().subscribe({ next: c => this.closedDays.set(c), error: e => this.error.set(errorMessage(e)) });
     this.load();
   }
 

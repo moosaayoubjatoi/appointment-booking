@@ -9,7 +9,7 @@ import { errorMessage } from '../core/errors';
   selector: 'app-login',
   imports: [FormsModule, RouterLink],
   template: `
-    <section class="card narrow">
+    <section class="narrow">
       <h1>Log in</h1>
       <form (ngSubmit)="submit()">
         <label>Email <input name="email" type="email" [(ngModel)]="email" required autocomplete="username"></label>
@@ -19,9 +19,9 @@ import { errorMessage } from '../core/errors';
       </form>
       <p class="muted">No account yet? <a routerLink="/register" [queryParams]="{ returnUrl: returnUrl() }">Create one</a></p>
       <div class="demo">
-        <strong>Try the demo</strong>
-        <button class="link" (click)="fill('demo@demo.local', 'demo12345')">Customer: demo&#64;demo.local / demo12345</button>
-        <button class="link" (click)="fill('admin@demo.local', 'admin12345')">Admin: admin&#64;demo.local / admin12345</button>
+        <strong>Trying the demo? Use one of these accounts:</strong>
+        <button class="link" (click)="fill('demo@demo.local', 'demo12345')">Customer: demo&#64;demo.local, password demo12345</button>
+        <button class="link" (click)="fill('admin@demo.local', 'admin12345')">Shop owner: admin&#64;demo.local, password admin12345</button>
       </div>
     </section>
   `,

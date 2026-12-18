@@ -43,7 +43,11 @@ class ApiSecurityTest {
     void servicesAndSlotsArePublic() throws Exception {
         mvc.perform(get("/api/services")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(4)));
         mvc.perform(get("/api/slots").param("serviceId", "1").param("date", "2026-12-21"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.starts[0]").value("2026-12-21T09:00:00"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.open").value("09:00:00"))
+                .andExpect(jsonPath("$.close").value("18:00:00"))
+                .andExpect(jsonPath("$.busy", hasSize(0)))
+                .andExpect(jsonPath("$.starts[0]").value("2026-12-21T09:00:00"));
     }
 
     @Test
@@ -86,6 +90,10 @@ class ApiSecurityTest {
                         .content("{\"serviceId\":2,\"start\":\"2026-12-21T10:15:00\"}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").exists());
+        mvc.perform(get("/api/slots").param("serviceId", "1").param("date", "2026-12-21"))
+                .andExpect(jsonPath("$.busy[0].start").value("2026-12-21T10:00:00"))
+                .andExpect(jsonPath("$.busy[0].end").value("2026-12-21T10:30:00"))
+                .andExpect(jsonPath("$.busy[0].customerName").doesNotExist());
         mvc.perform(get("/api/bookings/mine").header("Authorization", auth))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))

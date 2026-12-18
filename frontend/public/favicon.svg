@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Open scissors: a red and a blue blade (barber-pole colours) crossing at a navy pivot, on a porcelain tile -->
+  <rect width="64" height="64" rx="14" fill="#F3F5F6"/>
+  <path d="M21.6 38.4 L27.2 41.6 L46.4 4.2 Z" fill="#C62D2D"/>
+  <path d="M42.4 38.4 L36.8 41.6 L17.6 4.2 Z" fill="#1F4E8C"/>
+  <path d="M23.6 44.4 L24.6 40.4 M40.4 44.4 L39.4 40.4" stroke="#16202A" stroke-width="4.6" stroke-linecap="round"/>
+  <circle cx="19" cy="50.5" r="7.4" fill="none" stroke="#16202A" stroke-width="4.6"/>
+  <circle cx="45" cy="50.5" r="7.4" fill="none" stroke="#16202A" stroke-width="4.6"/>
+  <circle cx="32" cy="27.6" r="3.4" fill="#16202A" stroke="#F3F5F6" stroke-width="1.6"/>
+</svg>

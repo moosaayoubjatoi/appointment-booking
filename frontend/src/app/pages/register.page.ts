@@ -9,7 +9,7 @@ import { errorMessage } from '../core/errors';
   selector: 'app-register',
   imports: [FormsModule, RouterLink],
   template: `
-    <section class="card narrow">
+    <section class="narrow">
       <h1>Create account</h1>
       <form (ngSubmit)="submit()">
         <label>Full name <input name="fullName" [(ngModel)]="fullName" required maxlength="100" autocomplete="name"></label>
