@@ -32,7 +32,7 @@ import { ThemeToggle } from './ui/theme-toggle';
         <div class="who">
           <app-theme-toggle />
           @if (auth.user(); as u) {
-            <span>{{ u.fullName }}</span>
+            <span class="user-name">{{ u.fullName }}</span>
             <button class="link" type="button" (click)="auth.logout()">Log out</button>
           } @else {
             <a routerLink="/login" class="btn small">Log in</a>

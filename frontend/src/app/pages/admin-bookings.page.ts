@@ -63,7 +63,7 @@ import { DayStrip } from '../ui/day-strip';
   `,
   styles: `
     .admin-day { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-    @media (max-width: 860px) { .admin-day { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .admin-day { grid-template-columns: minmax(0, 1fr); } }
   `,
 })
 export class AdminBookingsPage implements OnInit {

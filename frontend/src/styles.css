@@ -165,8 +165,14 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
 
 @media (max-width: 640px) {
   .sign-row { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-  nav { order: 3; flex-basis: 100%; }
+  nav { order: 3; flex-basis: 100%; gap: 20px; overflow-x: auto; }
+  nav a { white-space: nowrap; }
+  .who { margin-left: auto; gap: 10px; }
+  .who .user-name { display: none; }
   .brand-name { font-size: 1.5rem; }
+  .wrap { padding: 0 16px; }
+  .table { display: block; overflow-x: auto; }
+  .table th, .table td { padding: 10px 8px; }
   .appt { grid-template-columns: 64px 1fr; }
   .appt > :last-child { grid-column: 2; }
 }
