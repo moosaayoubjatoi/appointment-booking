@@ -6,7 +6,7 @@ A full-stack booking app for a small service business, here a barbershop called 
 
 **Stack:** Java 21 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · Flyway · PostgreSQL (H2 locally) · Angular 22 · JUnit 5 · GitHub Actions
 
-**Live demo:** [mj-quickcut.vercel.app](https://mj-quickcut.vercel.app) (log in with a sample account shown on the login page). The API runs on a free server; if it was asleep, the first request can take a minute.
+**See it:** screenshots below, or run it on your own computer in two commands ([Run it locally](#run-it-locally)).
 
 ## Screenshots
 
@@ -90,7 +90,7 @@ cd backend
 ./mvnw test     # 17 tests: slot rules, booking rules, security, the parallel double-booking test
 ```
 
-GitHub Actions runs the backend tests and the frontend production build on every push. A second workflow (`keep-awake.yml`) calls the live API's health endpoint every 10 minutes so the free server does not fall asleep.
+GitHub Actions runs the backend tests and the frontend production build on every push.
 
 ## Production
 
