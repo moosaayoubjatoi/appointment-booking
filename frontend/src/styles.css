@@ -215,3 +215,16 @@ label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
 .theme-toggle:hover { color: var(--blue); border-color: var(--blue); }
 body { transition: background-color .2s; }
 .samples .link { text-align: left; }
+
+/* Shown while the free server wakes up */
+.waking { background: var(--blue-tint); border-bottom: 1px solid var(--line); padding: 12px 0; font-size: .95rem; }
+.waking strong { color: var(--blue); margin-right: 4px; }
+.waking .wrap::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px; margin-right: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .25; } }

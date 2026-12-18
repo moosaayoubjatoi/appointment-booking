@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
+import { ServerWake } from './core/server-wake';
 import { AuthService } from './core/auth.service';
 import { Logo } from './ui/logo';
 import { ThemeToggle } from './ui/theme-toggle';
@@ -41,6 +42,14 @@ import { ThemeToggle } from './ui/theme-toggle';
       </div>
     </header>
     <div class="pole" aria-hidden="true"></div>
+    @if (wake.waking()) {
+      <div class="waking" role="status">
+        <div class="wrap">
+          <strong>The server is waking up.</strong>
+          This demo runs on free hosting that sleeps when nobody visits; the first load can take up to a minute.
+        </div>
+      </div>
+    }
     <main class="wrap page">
       <router-outlet />
     </main>
@@ -52,4 +61,5 @@ import { ThemeToggle } from './ui/theme-toggle';
 })
 export class App {
   protected readonly auth = inject(AuthService);
+  protected readonly wake = inject(ServerWake);
 }

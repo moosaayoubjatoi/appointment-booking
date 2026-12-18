@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import com.moosajatoi.booking.auth.Role;
@@ -18,6 +19,7 @@ import com.moosajatoi.booking.auth.UserRepository;
  * when no users exist yet. Passwords are hashed here, which plain SQL migrations cannot do.
  */
 @Component
+@Order(1)
 public class DataSeeder implements ApplicationRunner {
 
     private final UserRepository users;
