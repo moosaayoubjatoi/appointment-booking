@@ -31,7 +31,7 @@ type Draft = Omit<ServiceItem, 'id'> & { id?: number };
 
     <section class="panel">
       <h2>{{ draft().id ? 'Change ' + draft().name : 'Add a service' }}</h2>
-      <form class="inline-form" (ngSubmit)="save()">
+      <form class="inline-form service-form" (ngSubmit)="save()">
         <label>Name <input name="name" [(ngModel)]="draft().name" required maxlength="100"></label>
         <label>Duration
           <select name="duration" [(ngModel)]="draft().durationMinutes">
@@ -39,10 +39,12 @@ type Draft = Omit<ServiceItem, 'id'> & { id?: number };
           </select>
         </label>
         <label>Price (EUR) <input name="price" type="number" min="0" step="0.5" [(ngModel)]="draft().price" required></label>
-        <label class="check"><input name="active" type="checkbox" [(ngModel)]="draft().active"> Customers can book it</label>
-        <div class="actions">
-          <button class="btn">{{ draft().id ? 'Save changes' : 'Add service' }}</button>
-          @if (draft().id) { <button type="button" class="link" (click)="reset()">Cancel</button> }
+        <div class="form-foot">
+          <label class="check"><input name="active" type="checkbox" [(ngModel)]="draft().active"> Customers can book it</label>
+          <div class="actions">
+            @if (draft().id) { <button type="button" class="link" (click)="reset()">Cancel</button> }
+            <button class="btn">{{ draft().id ? 'Save changes' : 'Add service' }}</button>
+          </div>
         </div>
       </form>
     </section>

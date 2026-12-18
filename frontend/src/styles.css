@@ -126,7 +126,23 @@ input, select {
 input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-tint); }
 label.check { display: flex; align-items: center; gap: 10px; }
 label.check input { width: 18px; height: 18px; accent-color: var(--blue); }
-.inline-form { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; }
+.inline-form { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; column-gap: 20px; }
+.inline-form input:not([type=checkbox]), .inline-form select { width: 100%; min-width: 0; box-sizing: border-box; height: 48px; }
+.inline-form + .muted, .inline-form + .closed-row { margin-top: 20px; }
+.service-form { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 640px) { .service-form { grid-template-columns: minmax(0, 1fr); } }
+.form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.form-foot .actions { display: flex; align-items: center; gap: 16px; }
 .actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 
 /* Narrow single-column pages (login, register) */
