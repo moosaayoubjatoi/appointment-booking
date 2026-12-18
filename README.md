@@ -1,5 +1,7 @@
 # QuickCut: appointment booking for a barbershop
 
+[![CI](https://github.com/moosaayoubjatoi/appointment-booking/actions/workflows/ci.yml/badge.svg)](https://github.com/moosaayoubjatoi/appointment-booking/actions/workflows/ci.yml)
+
 A full-stack booking app for a small service business, here a barbershop called QuickCut. Customers book free time slots online; the owner manages services, opening hours, closed days and the day's appointments. The backend never lets two customers book the same time, even when they click at the same second.
 
 **Stack:** Java 21 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · Flyway · PostgreSQL (H2 locally) · Angular 22 · JUnit 5 · GitHub Actions
