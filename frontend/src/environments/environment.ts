@@ -1,4 +1,4 @@
-// Production build (Vercel). The API address is set here before deploying.
+// Production build (Vercel). The API runs on Render; CORS on the API allows this site's address.
 export const environment = {
-  apiUrl: 'https://REPLACE-WITH-BACKEND-URL/api',
+  apiUrl: 'https://quickcut-api.onrender.com/api',
 };
