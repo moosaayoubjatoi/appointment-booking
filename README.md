@@ -6,6 +6,22 @@ A full-stack booking app for a small service business, here a barbershop called 
 
 **Stack:** Java 21 · Spring Boot 4 · Spring Security (JWT) · Spring Data JPA / Hibernate · Flyway · PostgreSQL (H2 locally) · Angular 22 · JUnit 5 · GitHub Actions
 
+**Live demo:** [mj-quickcut.vercel.app](https://mj-quickcut.vercel.app) (log in with a sample account shown on the login page). The API runs on a free server; if it was asleep, the first request can take a minute.
+
+## Screenshots
+
+**Booking:** pick a service and a day; taken times are striped, your chosen time is the blue block.
+
+![Booking page with the day strip](docs/screenshots/book-day-strip.jpg)
+
+| My bookings | Shop owner: day schedule |
+| --- | --- |
+| ![A customer's upcoming bookings](docs/screenshots/my-bookings.jpg) | ![The owner's day with all appointments and expected revenue](docs/screenshots/owner-day-schedule.jpg) |
+
+| Shop owner: price list | Light theme | Phone |
+| --- | --- | --- |
+| ![Editing services, durations and prices](docs/screenshots/owner-price-list.jpg) | ![Booking page in the light theme](docs/screenshots/book-light-theme.jpg) | ![Booking page on a phone](docs/screenshots/phone.jpg) |
+
 ## Features
 
 - **Customers:** register and log in, pick a service → day → free time, confirm, see their bookings, cancel until 2 hours before.
@@ -74,7 +90,7 @@ cd backend
 ./mvnw test     # 17 tests: slot rules, booking rules, security, the parallel double-booking test
 ```
 
-GitHub Actions runs the backend tests and the frontend production build on every push.
+GitHub Actions runs the backend tests and the frontend production build on every push. A second workflow (`keep-awake.yml`) calls the live API's health endpoint every 10 minutes so the free server does not fall asleep.
 
 ## Production
 

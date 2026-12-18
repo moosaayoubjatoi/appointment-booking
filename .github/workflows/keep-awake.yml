@@ -1,0 +1,19 @@
+# The live demo backend runs on Render's free plan, which sleeps after 15 minutes
+# without traffic and needs 2-3 minutes to wake up. Calling the health endpoint
+# every 10 minutes keeps it awake, so visitors get an answer straight away.
+name: Keep live demo awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Call the health endpoint (waits up to 4 minutes if it was asleep)
+        run: |
+          curl --silent --show-error --fail --retry 3 --retry-delay 10 \
+            --max-time 240 https://quickcut-api-r0fx.onrender.com/api/health
