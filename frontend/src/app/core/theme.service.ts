@@ -5,7 +5,7 @@ export type Theme = 'light' | 'dark';
 const KEY = 'quickcut.theme';
 
 /**
- * Light or dark theme. The first visit follows the system setting; a click on the toggle
+ * Light or dark theme. Dark is the default; a click on the toggle
  * is remembered in localStorage. The theme is a data-theme attribute on <html>, and the CSS
  * switches its colour variables on it. index.html sets it before Angular starts, so there is no flash.
  */

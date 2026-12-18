@@ -15,7 +15,7 @@ A full-stack booking app for a small service business, here a barbershop called 
 
 ## Design
 
-The look comes from the barbershop itself: barber-pole colours (blue = your action, red = taken), a wall price list, a scissors logo that is also the favicon, and a **day strip** time picker that shows the whole day with taken times striped and your chosen time as a block of the service length. Light and dark theme (follows the system setting, toggle in the header). Fonts are bundled with the app, not loaded from Google (GDPR).
+The look comes from the barbershop itself: barber-pole colours (blue = your action, red = taken), a wall price list, a scissors logo that is also the favicon, and a **day strip** time picker that shows the whole day with taken times striped and your chosen time as a block of the service length. Dark theme by default, light theme one click away (toggle in the header, choice remembered). Fonts are bundled with the app, not loaded from Google (GDPR).
 
 ## How it fits together
 

@@ -9,13 +9,11 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#16202A">
+  <meta name="theme-color" content="#0F1720">
   <script>
-    // Set the theme before the page draws: the saved choice, else the system setting.
+    // Set the theme before the page draws: dark by default, light only if the visitor chose it.
     (function () {
-      var saved = localStorage.getItem('quickcut.theme');
-      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = localStorage.getItem('quickcut.theme') === 'light' ? 'light' : 'dark';
     })();
   </script>
 </head>
